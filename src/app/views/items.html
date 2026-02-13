@@ -1,0 +1,36 @@
+<h2>Data Barang</h2>
+
+<form ng-submit="saveItem()">
+    <input type="text" ng-model="newItem.name" placeholder="Nama Barang" required>
+    
+    <select ng-model="newItem.category_id" 
+            ng-options="c.id as c.name for c in categories">
+        <option value="">Pilih Kategori</option>
+    </select>
+
+    <input type="text" ng-model="newItem.brand" placeholder="Brand">
+    <input type="number" ng-model="newItem.price_per_unit" placeholder="Harga">
+    <input type="number" ng-model="newItem.stock" placeholder="Stok">
+    <textarea ng-model="newItem.description" placeholder="Deskripsi"></textarea>
+
+    <button type="submit">Simpan</button>
+</form>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>Nama</th>
+        <th>Kategori</th>
+        <th>Brand</th>
+        <th>Harga</th>
+        <th>Stok</th>
+    </tr>
+    <tr ng-repeat="item in items">
+        <td>{{item.name}}</td>
+        <td>{{item.category_name}}</td>
+        <td>{{item.brand}}</td>
+        <td>{{item.price_per_unit | currency:"Rp "}}</td>
+        <td>{{item.stock}}</td>
+    </tr>
+</table>
