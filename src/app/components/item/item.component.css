@@ -1,0 +1,74 @@
+import { Component, OnInit } from '@angular/core';
+import { ItemService } from '../../services/item.service';
+import { CategoryService } from '../../services/category.service';
+import { Item } from '../../models/item.model';
+import { Category } from '../../models/category.model';
+
+@Component({
+  selector: 'app-item',
+  templateUrl: './item.component.html',
+  styleUrls: ['./item.component.css']
+})
+export class ItemComponent implements OnInit {
+  items: Item[] = [];
+  categories: Category[] = [];
+  newItem: Item = {
+    name: '',
+    category_id: 0,
+    brand: '',
+    price_per_unit: 0,
+    stock: 0,
+    description: ''
+  };
+
+  constructor(
+    private itemService: ItemService,
+    private categoryService: CategoryService
+  ) { }
+
+  ngOnInit(): void {
+    this.loadItems();
+    this.loadCategories();
+  }
+
+  loadItems(): void {
+    this.itemService.getAll().subscribe({
+      next: (data) => {
+        this.items = data;
+      },
+      error: (error) => {
+        console.error('Error loading items:', error);
+      }
+    });
+  }
+
+  loadCategories(): void {
+    this.categoryService.getAll().subscribe({
+      next: (data) => {
+        this.categories = data;
+      },
+      error: (error) => {
+        console.error('Error loading categories:', error);
+      }
+    });
+  }
+
+  saveItem(): void {
+    this.itemService.create(this.newItem).subscribe({
+      next: () => {
+        this.loadItems();
+        this.newItem = {
+          name: '',
+          category_id: 0,
+          brand: '',
+          price_per_unit: 0,
+          stock: 0,
+          description: ''
+        };
+      },
+      error: (error) => {
+        console.error('Error saving item:', error);
+      }
+    });
+  }
+}
